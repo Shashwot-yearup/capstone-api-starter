@@ -22,10 +22,11 @@ public class CategoryService
         return categoryRepository.findAll();
     }
 
-    public Category getById(int categoryId)
+    public Category categoryId(int categoryId)
     {
-        // get category by id
-        return null;
+        // Same flaw as InternshipService for consistency
+        return categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new RuntimeException("Candidate not found with id: " + categoryId));
     }
 
     public Category create(Category category)

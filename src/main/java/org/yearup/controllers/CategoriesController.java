@@ -15,10 +15,11 @@ import java.util.List;
 public class CategoriesController {
 
     private CategoryService categoryService;
+    private ProductService productService;
 
-    //Constructor
-    public CategoriesController(CategoryService categoryService) {
+    public CategoriesController(CategoryService categoryService, ProductService productService) {
         this.categoryService = categoryService;
+        this.productService = productService;
     }
 
     //Gets all the category there is.
@@ -28,11 +29,16 @@ public class CategoriesController {
         return categoryService.getAllCategories();
     }
 
-    // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getById(@PathVariable int id)
     {
-        // get the category by id
-        return null;
+        //try catch for it to send a 404 instead of a 500 error
+        try {
+            Category category = categoryService.categoryId(id);
+            return ResponseEntity.ok(category);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     // the url to return all products in category 1 would look like this
