@@ -9,30 +9,23 @@ import org.yearup.service.ProductService;
 
 import java.util.List;
 
-
-// add the annotations to make this a REST controller
-// add the annotation to make this controller the endpoint for the following url
-    // http://localhost:8080/categories
-// add annotation to allow cross site origin requests
 @RestController
-@RequestMapping("category")
+@RequestMapping("categories")
 @CrossOrigin("*")
 public class CategoriesController {
 
     private CategoryService categoryService;
-    private ProductService productService;
 
     //Constructor
-    public CategoriesController(CategoryService categoryService, ProductService productService) {
+    public CategoriesController(CategoryService categoryService) {
         this.categoryService = categoryService;
-        this.productService = productService;
     }
 
-    // add the appropriate annotation for a get action
+    //Gets all the category there is.
+    @GetMapping
     public List<Category> getAll()
     {
-        // find and return all categories
-        return null;
+        return categoryService.getAllCategories();
     }
 
     // add the appropriate annotation for a get action
