@@ -43,7 +43,7 @@ public class ProductService
 
     public Product create(Product product)
     {
-        product.setProductId(0);
+        //product.setProductId(0);
         return productRepository.save(product);
     }
 
