@@ -60,3 +60,17 @@ public class CartItem
         this.quantity = quantity;
     }
 }
+
+
+//@Column(name = "product_id")
+//private int productId;
+//
+//// Associate the cart item with a Product object
+//// JPA uses the product_id foreign key in the database
+//@ManyToOne
+//@JoinColumn(name = "product_id", insertable = false, updatable = false)
+//private Product product;
+//public Product getProduct()
+//{
+//    return product;
+//}
