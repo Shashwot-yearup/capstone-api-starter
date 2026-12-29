@@ -20,6 +20,23 @@ public class CartItem
     @Column(name = "quantity")
     private int quantity = 1;
 
+    //join the column
+    @ManyToOne
+    @JoinColumn(name = "product_id",
+                        insertable = false,
+                        updatable = false)
+    private Product product;
+
+    //Getter for the products
+    public Product getProduct() {
+        return product;
+    }
+
+    //Setter for the products
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
     public int getCartItemId()
     {
         return cartItemId;
