@@ -31,6 +31,7 @@ public class CategoriesController {
         return categoryService.getAllCategories();
     }
 
+    //Gets the category by categoryId
     @GetMapping("/{id}")
     public ResponseEntity<Category> getById(@PathVariable int id)
     {
@@ -43,14 +44,14 @@ public class CategoriesController {
         }
     }
 
-    // the url to return all products in category 1 would look like this
-    // https://localhost:8080/categories/1/products
+     //Gets the product from the categoryId that is selected
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
         return  productService.listByCategoryId(categoryId);
     }
 
+    //Add Category and only a person with admin role can do this.
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
@@ -59,6 +60,7 @@ public class CategoriesController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    //Method to update category by id
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
@@ -66,6 +68,7 @@ public class CategoriesController {
         return categoryService.update(id, category);
     }
 
+    //Method to delete category by id
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)

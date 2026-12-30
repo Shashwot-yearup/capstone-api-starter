@@ -27,7 +27,8 @@ public class ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .toList();
+                        //Removed the isfeatured so all the product can show
+                        .toList();
     }
 
     public List<Product> listByCategoryId(int categoryId)
@@ -56,7 +57,7 @@ public class ProductService
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
-        existing.setStock(product.getStock());
+        existing.setStock(product.getStock()); //Add this so we can update the stock
         return productRepository.save(existing);
     }
 

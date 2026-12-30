@@ -19,9 +19,13 @@ public class ProfileService
         return profileRepository.findByUserId(userId);
     }
 
+
+    //Method to update the profile
     public Profile update(int userId, Profile profile)
     {
         Profile existing = profileRepository.findByUserId(userId);
+
+        //If statement to see if profile already exist and assigns the userid to that profile
         if (existing == null) {
             existing = new Profile();
             existing.setUserId(userId);
@@ -33,7 +37,6 @@ public class ProfileService
         existing.setEmail(profile.getEmail());
         existing.setAddress(profile.getAddress());
         existing.setCity(profile.getCity());
-        existing.setState(profile.getState());
         existing.setState(profile.getState());
         existing.setZip(profile.getZip());
 

@@ -26,6 +26,7 @@ public class ProfileController {
         this.userService = userService;
     }
 
+    //Method to get the user who is currently log in
     @GetMapping
     public Profile getProfile(Principal principal) {
         String userName = principal.getName();
@@ -36,6 +37,7 @@ public class ProfileController {
         return profileService.getByUserId(userId);
     }
 
+    //Method to update the profile by the user who is logged in
     @PutMapping
     public Profile updateProfile(Principal principal, @RequestBody Profile profile) {
 

@@ -15,13 +15,12 @@ public class ShoppingCartService {
 
     // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
-    private final ProductService productService;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService) {
+    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository) {
         this.shoppingCartRepository = shoppingCartRepository;
-        this.productService = productService;
     }
 
+    //Method to get the user by the id
     public ShoppingCart getByUserId(int userId) {
         ShoppingCart cart = new ShoppingCart();
 
@@ -29,20 +28,25 @@ public class ShoppingCartService {
 
         for (CartItem cartItem : cartItems) {
 
-            Product product = productService.getById(cartItem.getProductId());
+            Product product = cartItem.getProduct();
 
             if (product != null) {
-                cartItem.setProduct(product);
-                cartItem.setQuantity(cartItem.getQuantity());
+                ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+
+                shoppingCartItem.setProduct(product);
+                shoppingCartItem.setQuantity(cartItem.getQuantity());
+
+                cart.add(shoppingCartItem);
             }
         }
         return cart;
     }
 
+    //Method to add product in the cart
     public ShoppingCart addProduct(int userId, int productId) {
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
-        if (cartItem != null) {
+        if (cartItem == null) {
 
             cartItem = new CartItem();
             cartItem.setUserId(userId);
@@ -58,6 +62,7 @@ public class ShoppingCartService {
         return getByUserId(userId);
     }
 
+    //Method to update the product in the cart
     public ShoppingCart updateProduct(int userId, int productId, int quantity) {
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
@@ -68,8 +73,9 @@ public class ShoppingCartService {
         return getByUserId(userId);
     }
 
+    //Method to delete product
     @Transactional
-    public ShoppingCart deleteProduct(int userId){
+    public ShoppingCart clearCart(int userId){
         shoppingCartRepository.deleteByUserId(userId);
         return getByUserId(userId);
     }
