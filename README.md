@@ -1,6 +1,6 @@
 # Capstone API
 
-A RESTful backend API developed as part of the Year Up Capstone Project. This application provides backend functionality for an e-commerce platform, including user authentication, product management, categories, shopping carts, user profiles, and orders.
+A RESTful backend API developed as part of the Year Up Capstone Project. This application provides backend functionality for an e-commerce platform, including user authentication, product management, categories, shopping carts, and user profiles.
 
 ## Technologies Used
 
@@ -50,13 +50,6 @@ A RESTful backend API developed as part of the Year Up Capstone Project. This ap
 ### User Profile
 - Retrieve user profile
 - Update user profile
-
-### Orders
-- Checkout and create orders
-- Save order information
-- Track order line items
-
-**Note:** Some features are still marked as TODO in the API specification and require implementation.
 
 ## Getting Started
 
@@ -140,8 +133,6 @@ http://localhost:8080
 
 The project includes an OpenAPI specification.
 
-You can find it here:
-
 [OpenAPI Specification](./openapi.yaml)
 
 The interactive Swagger UI is available at:
@@ -207,14 +198,6 @@ Product filtering supports:
 |---|---|---|
 | GET | `/profile` | Retrieve user profile |
 | PUT | `/profile` | Update user profile |
-
-### Orders
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/orders` | Checkout and create an order |
-
-**Implementation status:** Refer to `openapi.yaml` for endpoints marked TODO. Their presence in the API specification does not necessarily mean they are fully implemented.
 
 ## Authentication
 
@@ -291,7 +274,7 @@ Keep all database credentials and JWT secrets private.
 - Expand automated unit and integration tests.
 - Improve API error handling.
 - Add additional validation and security checks.
-- Improve shopping cart and checkout functionality.
+- Improve shopping cart functionality.
 
 ## Contributors
 
